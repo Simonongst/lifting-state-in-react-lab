@@ -32,12 +32,17 @@ const App = () => {
     setIngredients(ingredients.filter((el) => el.name !== item.name))
   }
 
+  const removeFromBurger = (item) => {
+    setIngredients([item, ...ingredients]);
+    setStack(stack.filter((el) => el.name !== item.name))
+  }
+
   return (
     <main>
       <h1>Burger Stacker</h1>
       <section>
        <IngredientList ingredients={ingredients} addToBurger={addToBurger}/>
-       <BurgerStack stack={stack}/>
+       <BurgerStack stack={stack} removeFromBurger={removeFromBurger}/>
       </section>
     </main>
   );

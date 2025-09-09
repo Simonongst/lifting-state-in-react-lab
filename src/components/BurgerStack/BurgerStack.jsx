@@ -5,7 +5,8 @@ const BurgerStack = (props) => {
     <ul>
         {props.stack.map((item, index) => (
             <li key={index} 
-                style={{ backgroundColor: item.color}}>{item.name} 
+                style={{ backgroundColor: item.color}}>{item.name}
+                <button onClick={() => props.removeFromBurger(item)}>-</button>
             </li>
         ))}
     </ul>
