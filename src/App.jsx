@@ -29,7 +29,7 @@ const App = () => {
 
   const addToBurger = (item) => {
     setStack([item, ...stack]);
-    setIngredients(ingredients.filter((el) => {el.name !== item.name}))
+    setIngredients(ingredients.filter((el) => el.name !== item.name))
   }
 
   return (
