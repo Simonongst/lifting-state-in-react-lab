@@ -1,13 +1,17 @@
 // src/components/IngredientList/IngredientList.jsx
 
-const IngredientList = (props) => {
+import Ingredient from "../Ingredient/Ingredient";
+
+const IngredientList = ({ ingredient, addToBurger }) => {
   return (
     <ul>
-        {props.ingredients.map((item, index) => (
-            <li key={index} 
-                style={{ backgroundColor: item.color}}>{item.name} 
-                <button onClick={() => props.addToBurger(item)}>+</button>
-            </li>
+        {ingredient.map((item, index) => (
+            <Ingredient 
+                key={index}
+                item={item}
+                onClick={addToBurger}
+                action={'add'}
+            />
         ))}
     </ul>
   );

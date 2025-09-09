@@ -24,16 +24,16 @@ const App = () => {
     { name: 'Swiss Cheese', color: '#F1E1A8' },
   ];
 
-  const [ingredients, setIngredients] = useState(availableIngredients);
+  const [ingredient, setIngredient] = useState(availableIngredients);
   const [stack, setStack] = useState([]);
 
   const addToBurger = (item) => {
     setStack([item, ...stack]);
-    setIngredients(ingredients.filter((el) => el.name !== item.name))
+    setIngredient(ingredient.filter((el) => el.name !== item.name))
   }
 
   const removeFromBurger = (item) => {
-    setIngredients([item, ...ingredients]);
+    setIngredient([item, ...ingredient]);
     setStack(stack.filter((el) => el.name !== item.name))
   }
 
@@ -41,7 +41,7 @@ const App = () => {
     <main>
       <h1>Burger Stacker</h1>
       <section>
-       <IngredientList ingredients={ingredients} addToBurger={addToBurger}/>
+       <IngredientList ingredient={ingredient} addToBurger={addToBurger}/>
        <BurgerStack stack={stack} removeFromBurger={removeFromBurger}/>
       </section>
     </main>
