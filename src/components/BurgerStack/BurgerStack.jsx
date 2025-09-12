@@ -8,11 +8,12 @@ const BurgerStack = ({ stack, removeFromBurger }) => {
         {stack.length === 0 ? (
             <p>No Ingredients</p>
         ) : (
-            stack.map((item, index) => (
+            stack.map((name, index) => (
             <Ingredient 
                 key={index}
-                item={item}
-                onClick={removeFromBurger}
+                index={index}
+                item={name}
+                removeFromBurger={removeFromBurger}
                 action={'remove'}
             />
             ))

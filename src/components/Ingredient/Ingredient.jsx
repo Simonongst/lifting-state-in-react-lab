@@ -1,10 +1,10 @@
 
-const Ingredient = ({ item, onClick, action }) => {
+const Ingredient = ({ index, item, addToBurger, removeFromBurger, action }) => {
   return (
     <li style={{ backgroundColor: item.color }}>
       {item.name}
-      {action === 'add' && <button onClick={() => onClick(item)}>+</button>}
-      {action === 'remove' && <button onClick={() => onClick(item)}>-</button>}
+      {action === 'add' && <button onClick={() => addToBurger(item)}>+</button>}
+      {action === 'remove' && <button onClick={() => removeFromBurger(index)}>-</button>}
     </li>
   )
 }

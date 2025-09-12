@@ -5,11 +5,12 @@ import Ingredient from "../Ingredient/Ingredient";
 const IngredientList = ({ ingredient, addToBurger }) => {
   return (
     <ul>
-        {ingredient.map((item, index) => (
+        {ingredient.map((name, index) => (
             <Ingredient 
                 key={index}
-                item={item}
-                onClick={addToBurger}
+                index={index}
+                item={name}
+                addToBurger={addToBurger}
                 action={'add'}
             />
         ))}

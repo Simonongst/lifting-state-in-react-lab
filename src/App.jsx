@@ -29,12 +29,10 @@ const App = () => {
 
   const addToBurger = (item) => {
     setStack([item, ...stack]);
-    setIngredient(ingredient.filter((el) => el.name !== item.name))
   }
 
-  const removeFromBurger = (item) => {
-    setIngredient([item, ...ingredient]);
-    setStack(stack.filter((el) => el.name !== item.name))
+  const removeFromBurger = (index) => {
+    setStack(stack.filter((_, currentIndex) => currentIndex !== index))
   }
 
   return (
